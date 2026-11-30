@@ -247,7 +247,6 @@ The **goal** is to _predict the full original document_, including unchanged tok
 
 For **generative tasks** we keep the full encoder–decoder and vocabulary prediction unchanged.
 
-
 For **classification option** a task-specific classifier reads the final decoder representation at the sequence-ending position.
 >Pretraining gives a starting point, then _supervised fine-tuning_ teaches the desired input to output transformation.
 
