@@ -4,35 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "cb60405e1512cdf6",
+        "id": "f3d97e6593c070fb",
         "type": "tabs",
         "children": [
           {
-            "id": "7e7656845a00863b",
+            "id": "3b72d0907256d6a4",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Magistrale/Secondo anno/System security/10 - Trusted computing.md",
+                "file": "Magistrale/Secondo anno/Deep learning for natural language processing/10 - Transformers families.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "10 - Trusted computing"
-            }
-          },
-          {
-            "id": "bc79e2d261873b1f",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Magistrale/Secondo anno/System security/04 - Access control.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "04 - Access control"
+              "title": "10 - Transformers families"
             }
           }
         ]
@@ -178,10 +164,21 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "7e7656845a00863b",
+  "active": "a1163d9af64d6878",
   "lastOpenFiles": [
-    "Magistrale/Secondo anno/System security/04 - Access control.md",
+    "Magistrale/Secondo anno/Deep learning for natural language processing/Images/BART.png",
+    "Magistrale/Secondo anno/Deep learning for natural language processing/Images/BERT vs GPT.png",
+    "Magistrale/Secondo anno/Deep learning for natural language processing/Images/ReLU vs GELU.png",
+    "Magistrale/Secondo anno/Deep learning for natural language processing/Images/BERT.png",
+    "Magistrale/Secondo anno/Deep learning for natural language processing/10 - Transformers families.md",
+    "Magistrale/Secondo anno/Quantum computation/05 - Quantum Fourier transform.md",
+    "Magistrale/Secondo anno/Quantum computation/04 - Grover's search algorithm.md",
+    "Magistrale/Secondo anno/Quantum computation/03 - Deutsch-Jozsa algorithm.md",
+    "Magistrale/Secondo anno/Quantum computation/02 - Quantum gates.md",
+    "Magistrale/Secondo anno/Quantum computation/01 - Qubits.md",
+    "Magistrale/Secondo anno/Quantum computation/00 - Postulates of quantum mechanics.md",
     "Magistrale/Secondo anno/System security/10 - Trusted computing.md",
+    "Magistrale/Secondo anno/System security/04 - Access control.md",
     "Magistrale/Secondo anno/System security/09 - OS security.md",
     "Magistrale/Secondo anno/System security/07 - Denial of service.md",
     "Magistrale/Secondo anno/System security/08 - Vulnerabilities and defensive programming.md",
@@ -191,14 +188,8 @@
     "Magistrale/Secondo anno/Statistical inference and learning/Images/LR residuals vs leverage.png",
     "Magistrale/Secondo anno/Statistical inference and learning/Images/LR model standard plots.png",
     "Magistrale/Secondo anno/Statistical inference and learning/Images/LR fitted mean and CI intervals.png",
-    "Magistrale/Secondo anno/Quantum computation/05 - Quantum Fourier transform.md",
     "Magistrale/Secondo anno/Quantum computation/Images/First stage of the phase estimation procedure.png",
     "Magistrale/Secondo anno/Quantum computation/Images/Circuit for the quantum Fourier transform.png",
-    "Magistrale/Secondo anno/Quantum computation/04 - Grover's search algorithm.md",
-    "Magistrale/Secondo anno/Quantum computation/03 - Deutsch-Jozsa algorithm.md",
-    "Magistrale/Secondo anno/Quantum computation/02 - Quantum gates.md",
-    "Magistrale/Secondo anno/Quantum computation/01 - Qubits.md",
-    "Magistrale/Secondo anno/Quantum computation/00 - Postulates of quantum mechanics.md",
     "Magistrale/Secondo anno/Cryptography/08 - Public key cryptography.md",
     "Magistrale/Secondo anno/Deep learning for natural language processing/09 - Transformer architecture.md",
     "Magistrale/Secondo anno/Deep learning for natural language processing/08 - Attention.md",
@@ -209,17 +200,12 @@
     "Magistrale/Secondo anno/System security/02 - Introduction to cryptography.md",
     "Magistrale/Secondo anno/System security/01 - Security design principles.md",
     "Magistrale/Secondo anno/System security/00 - Introduction.md",
-    "Magistrale/Secondo anno/Statistical inference and learning/Summary.md",
-    "Magistrale/Secondo anno/Statistical inference and learning/03 - Hypothesis testing.md",
     "Magistrale/Secondo anno/Deep learning for natural language processing/Images/LSTM architecture.png",
     "Magistrale/Secondo anno/Deep learning for natural language processing/02 - Neural representations/Images",
     "Magistrale/Secondo anno/Deep learning for natural language processing/Images/RNN language model.png",
     "Magistrale/Secondo anno/Deep learning for natural language processing/Images",
     "Magistrale/Secondo anno/Deep learning for natural language processing/02 - Neural representations",
     "Magistrale/Secondo anno/Deep learning for natural language processing/01 - Statistical modeling for NLP",
-    "Magistrale/Secondo anno/System security/Images/SYN spoofing prevention.png",
-    "Magistrale/Secondo anno/Quantum computation/Images/Single Grover iteration.png",
-    "Magistrale/Secondo anno/Geometric and 3D computer vision/Images/Otsu after top-hat.png",
     "Magistrale/Secondo anno/Quantum computation/Images",
     "Magistrale/Secondo anno/Quantum computation",
     "Magistrale/Secondo anno/Geometric and 3D computer vision/Images",

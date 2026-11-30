@@ -14,14 +14,22 @@ The best classical method (i.e. [general number field sieve](https://en.wikipedi
 
 The core intuition is that the quantum Fourier transform (QFT) is a **frequency detector**, if we can put a quantum state into a "wave" whose frequency encodes the answer, the inverse QFT converts that wave into a state we can measure.
 
-### The quantum Fourier transform
-**Classical DFT** turns a vector $x_0,\dots,x_{N-1}$ into $y_0,\dots,y_{N-1}$:
-$$y_k = \frac{1}{\sqrt N}\sum_{j} x_j\, e^{2\pi i jk/N}$$
->DFT = Discrete Fourier Transform.
+### The classical Fourier transform
+A classical **DFT (Discrete Fourier Transform)** takes an explicit, physical list of numbers (a vector like $x_0, x_1, \dots, x_{N-1}$), such as sound wave amplitudes over time, and transforms it into a new vector of numbers representing frequency components ($y_0, y_1, \dots, y_{N-1}$).
 
-**QFT** is the same transformation, but applied to the amplitudes of a quantum state:
+Because everything is classical, we can look at the output vector whenever we want, and it can be described as:
+$$y_k = \frac{1}{\sqrt N}\sum_{j} x_j\, e^{2\pi i jk/N}$$
+
+### The quantum Fourier transform
+**QFT** is the same transformation, but applied to the amplitudes of a quantum state.
+
+ Instead of working with a static list of numbers, the QFT operates directly on the **probability amplitudes** of a quantum state.
+
+It takes a computational basis state $\lvert j \rangle$ and maps it into a quantum superposition where every basis state $\lvert k \rangle$ receives a specific phase factor:
 $$|j\rangle \to \frac{1}{\sqrt N}\sum_k e^{2\pi ijk/N}|k\rangle$$
-It is _unitary_, which is why it can be a quantum operation.
+>It is _unitary_, which is why it can be a quantum operation.
+
+The catch is that we can't just look inside a quantum computer and read out all those transformed amplitudes, since measuring a quantum state forces it to collapse, destroying the superposition and giving us only a single random bitstring, therefore, running a QFT alone doesn't let us "see" the frequency spectrum.
 
 Now we introduce a key trick: the **product form**
 Write $j$ in binary as $j_1 j_2\dots j_n$ and define $0.j_l j_{l+1}\dots j_m$ as a binary fraction, then the QFT output factorizes into one independent qubit state per qubit:
@@ -32,6 +40,23 @@ The circuit for this is the following:
 ![[Circuit for the quantum Fourier transform.png]]
 For each qubit, apply a Hadamard gate $H$, then **controlled-phase gates** $R_k$ that add one more bit of $j$ into the phase, $R_k$ is just "multiply $|1\rangle$ by $e^{2\pi i/2^k}$".
 Finish with swaps to reverse the qubit order (not shown here), and because every gate is unitary, this also proves the QFT is unitary.
+
+```python
+def QFT(n):
+    q = QuantumRegister(n,"x")
+    result = QuantumCircuit(q)
+    
+    # Reverse bit order
+    for i in range(n//2):
+        result.swap(q[i], q[n-i-1])
+    
+    for i in range(n):
+        result.h(q[i])
+        for j in range(i+1,n):
+            result.cp(2*np.pi/2**((j-i)+1),q[j],q[i])
+    
+    return result
+```
 
 > [!info] Controlled-phase gates
 >A **phase gate** leaves $|0\rangle$ unchanged and applies a phase $e^{i\phi}$ to $|1\rangle$:
@@ -74,8 +99,36 @@ Finish with swaps to reverse the qubit order (not shown here), and because every
 >
 >>The QFT is useful only inside cleverly designed algorithms.
 
-### Phase estimation
+
+#### Inverse quantum Fourier transform
+Because the regular QFT encodes information into delicate phase relationships and interference patterns that we can't read directly, we need a way to decode it.
+
+That's the whole point of the **Inverse QFT**:
+- _Undoing the transform_: the `iQFT` runs the exact reverse sequence of gates using negative phase rotations (`-2*np.pi/...`)
+- _Constructive Interference_: when applied to a state where information has been encoded as a phase (like in Quantum Phase Estimation), the inverse QFT acts like a lens, it causes destructive interference everywhere except at the exact correct answer
+ 
+As a result, it concentrates the probability amplitudes so that when we finally measure the qubits, the correct answer pops out with high probability, turning an invisible phase into a readable measurement.
+
+```python
+def iQFT(n):
+    q = QuantumRegister(n,"x")
+    result = QuantumCircuit(q)
+    
+    for i in range(n-1,-1,-1):
+        for j in range(n-1,i,-1):
+            result.cp(-2*np.pi/2**((j-i)+1),q[j],q[i])
+        result.h(q[i])
+    
+    # Reverse bit order
+    for i in range(n//2):
+        result.swap(q[i], q[n-i-1])
+    
+    return result
+```
+
+### Quantum phase estimation
 We're given a unitary $U$ and an eigenvector $|u\rangle$ with $U|u\rangle = e^{2\pi i\varphi}|u\rangle$, the task is: estimate $\varphi$.
+
 We get "black boxes" that prepare $|u\rangle$ and apply controlled-$U^{2^j}$, so this is a subroutine, not a complete algorithm.
 
 **Procedure** (two registers: $t$ qubits starting at $|0\rangle$, and the register holding $|u\rangle$):
@@ -123,8 +176,10 @@ If $s$ and $r$ share a common factor, we get $r' = r/\gcd(s,r)$, a proper diviso
 
 **Total cost**: $O(L^3)$, dominated by modular exponentiation.
 
-#### Factoring (reduction to order-finding)
-The quantum part is only the order-finding step, the rest is classical:
+### Shor's algorithm
+Shor's algorithm finds the prime factors of a large composite integer $N$ in polynomial time, specifically $O(L^3)$ operations, where $L = \lceil \log_2 N \rceil$ is the number of bits needed to represent $N$.
+
+The key insight is that **factoring can be reduced to order-finding**, and the only quantum part is the literally the order-finding step, the rest is classical:
 1. If $N$ is even, return 2.
 2. If $N = a^b$ for integers $a \ge 1$, $b \ge 2$ (a perfect power), return $a$ (an efficient classical test)
 3. Pick a random $x$, if $\gcd(x,N) > 1$, return that gcd
@@ -177,4 +232,5 @@ The quantum part is only the order-finding step, the rest is classical:
 > - Special cases: Deutsch, Simon, period-finding, order-finding, discrete log.
 > - _Finite Abelian $G$_: solvable with polynomial in $\log|G|$ operations and one query
 > - Subtlety: the measured $\ell$ may share factors with $|G|$, so plain continued fractions can fail, the fix is to decompose $G$ into cyclic groups of prime-power order and run phase estimation on each factor.
+
 
