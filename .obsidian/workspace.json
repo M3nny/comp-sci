@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Magistrale/Secondo anno/Deep learning for natural language processing/11 - Natural language generation.md",
+                "file": "Magistrale/Secondo anno/Deep learning for natural language processing/12 - Transformers fine-tuning.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "11 - Natural language generation"
+              "title": "12 - Transformers fine-tuning"
             }
           }
         ]
@@ -166,8 +166,10 @@
   },
   "active": "3b72d0907256d6a4",
   "lastOpenFiles": [
-    "Magistrale/Secondo anno/Deep learning for natural language processing/10 - Transformers families.md",
+    "Magistrale/Secondo anno/Deep learning for natural language processing/Images/BERT task types.png",
     "Magistrale/Secondo anno/Deep learning for natural language processing/11 - Natural language generation.md",
+    "Magistrale/Secondo anno/Deep learning for natural language processing/12 - Transformers fine-tuning.md",
+    "Magistrale/Secondo anno/Deep learning for natural language processing/10 - Transformers families.md",
     "Magistrale/Secondo anno/Deep learning for natural language processing/Images/BART.png",
     "Magistrale/Secondo anno/Deep learning for natural language processing/Images/BERT vs GPT.png",
     "Magistrale/Secondo anno/Deep learning for natural language processing/Images/ReLU vs GELU.png",
@@ -199,8 +201,6 @@
     "Magistrale/Secondo anno/System security/05 - Malwares.md",
     "Magistrale/Secondo anno/System security/03 - User authentication.md",
     "Magistrale/Secondo anno/System security/02 - Introduction to cryptography.md",
-    "Magistrale/Secondo anno/System security/01 - Security design principles.md",
-    "Magistrale/Secondo anno/System security/00 - Introduction.md",
     "Magistrale/Secondo anno/Deep learning for natural language processing/Images/LSTM architecture.png",
     "Magistrale/Secondo anno/Deep learning for natural language processing/02 - Neural representations/Images",
     "Magistrale/Secondo anno/Deep learning for natural language processing/Images",
