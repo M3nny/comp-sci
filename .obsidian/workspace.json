@@ -4,24 +4,39 @@
     "type": "split",
     "children": [
       {
-        "id": "ca91d45c7e4e8909",
+        "id": "2a5c6415f3b8766e",
         "type": "tabs",
         "children": [
           {
-            "id": "193adcfb76a55489",
+            "id": "03972f7f861dd61f",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Magistrale/Secondo anno/System security/11 - Security APIs.md",
+                "file": "Magistrale/Secondo anno/Statistical inference and learning/05 - Nonparametric methods.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "11 - Security APIs"
+              "title": "05 - Nonparametric methods"
+            }
+          },
+          {
+            "id": "84f425a7a9210ddf",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Magistrale/Secondo anno/Statistical inference and learning/05 - Nonparametric methods.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "05 - Nonparametric methods"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -164,14 +179,22 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "193adcfb76a55489",
+  "active": "a1163d9af64d6878",
   "lastOpenFiles": [
+    "Magistrale/Secondo anno/Statistical inference and learning/Images/Boosting.png",
+    "Magistrale/Secondo anno/Statistical inference and learning/Images/Trees workflow.png",
+    "Magistrale/Secondo anno/Statistical inference and learning/Images/Bootstrap.png",
+    "Magistrale/Secondo anno/Statistical inference and learning/Images/Jackknife.png",
+    "Magistrale/Secondo anno/Statistical inference and learning/Images/Permutation test workflow.png",
+    "Magistrale/Secondo anno/Statistical inference and learning/Images/Pasted image 20261201163046.png",
+    "Magistrale/Secondo anno/Statistical inference and learning/04 - Linear regression.md",
+    "Magistrale/Secondo anno/Statistical inference and learning/05 - Nonparametric methods.md",
+    "Magistrale/Secondo anno/System security/11 - Security APIs.md",
     "Magistrale/Secondo anno/System security/Images/Cryptosense analyzer.png",
     "Magistrale/Secondo anno/System security/Images/Wrap-then-decrypt attack.png",
     "Magistrale/Secondo anno/System security/Images/Key management example.png",
     "Magistrale/Secondo anno/System security/Images/PIN verification infrastructure (old protocol).png",
     "Magistrale/Secondo anno/Quantum computation/07 - Quantum key distribution.md",
-    "Magistrale/Secondo anno/System security/11 - Security APIs.md",
     "Magistrale/Secondo anno/Quantum computation/02 - Quantum gates.md",
     "Magistrale/Secondo anno/Quantum computation/01 - Qubits.md",
     "Magistrale/Secondo anno/Quantum computation/06 - HHL algorithm.md",
@@ -179,13 +202,8 @@
     "Magistrale/Secondo anno/Quantum computation/00 - Postulates of quantum mechanics.md",
     "Magistrale/Primo anno/Calculus and optimization/02 - Basics of linear algebra.md",
     "Magistrale/Secondo anno/Deep learning for natural language processing/12 - Transformers fine-tuning.md",
-    "Magistrale/Secondo anno/Deep learning for natural language processing/Images/BERT task types.png",
     "Magistrale/Secondo anno/Deep learning for natural language processing/11 - Natural language generation.md",
     "Magistrale/Secondo anno/Deep learning for natural language processing/10 - Transformers families.md",
-    "Magistrale/Secondo anno/Deep learning for natural language processing/Images/BART.png",
-    "Magistrale/Secondo anno/Deep learning for natural language processing/Images/BERT vs GPT.png",
-    "Magistrale/Secondo anno/Deep learning for natural language processing/Images/ReLU vs GELU.png",
-    "Magistrale/Secondo anno/Deep learning for natural language processing/Images/BERT.png",
     "Magistrale/Secondo anno/Quantum computation/05 - Quantum Fourier transform.md",
     "Magistrale/Secondo anno/Quantum computation/04 - Grover's search algorithm.md",
     "Magistrale/Secondo anno/Quantum computation/03 - Deutsch-Jozsa algorithm.md",
@@ -196,12 +214,9 @@
     "Magistrale/Secondo anno/System security/08 - Vulnerabilities and defensive programming.md",
     "Magistrale/Secondo anno/Cryptography/10 - Sieve of Eratosthenes.md",
     "Magistrale/Secondo anno/Cryptography/09 - RSA cipher.md",
-    "Magistrale/Secondo anno/Statistical inference and learning/04 - Linear regression.md",
-    "Magistrale/Secondo anno/Statistical inference and learning/Images/LR residuals vs leverage.png",
     "Magistrale/Secondo anno/Cryptography/08 - Public key cryptography.md",
     "Magistrale/Secondo anno/Deep learning for natural language processing/09 - Transformer architecture.md",
     "Magistrale/Secondo anno/Deep learning for natural language processing/08 - Attention.md",
-    "Magistrale/Secondo anno/Deep learning for natural language processing/07 - Encoder-decoder model.md",
     "Magistrale/Secondo anno/Deep learning for natural language processing/02 - Neural representations/Images",
     "Magistrale/Secondo anno/Deep learning for natural language processing/Images",
     "Magistrale/Secondo anno/Deep learning for natural language processing/02 - Neural representations",
