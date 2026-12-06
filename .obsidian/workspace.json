@@ -4,19 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "5535328e2ce67bf1",
+        "id": "6312a351ab045b28",
         "type": "tabs",
         "children": [
           {
-            "id": "64f4d7c551756b4b",
+            "id": "0dff1ac0096e714a",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "markdown",
               "state": {
-                "file": "Magistrale/Secondo anno/Deep learning for natural language processing/Images/FLAN style setup.png"
+                "file": "Magistrale/Secondo anno/System security/12 - Formal methods for security.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-image",
-              "title": "FLAN style setup"
+              "icon": "lucide-file",
+              "title": "12 - Formal methods for security"
             }
           }
         ]
@@ -164,6 +166,8 @@
   },
   "active": "a1163d9af64d6878",
   "lastOpenFiles": [
+    "Magistrale/Secondo anno/System security/Images/Traces intersection.png",
+    "Magistrale/Secondo anno/System security/12 - Formal methods for security.md",
     "Magistrale/Secondo anno/Deep learning for natural language processing/14 - Post training.md",
     "Magistrale/Secondo anno/Deep learning for natural language processing/Images/FLAN style setup.png",
     "Magistrale/Secondo anno/Deep learning for natural language processing/13 - Transformers scaling laws.md",
@@ -198,7 +202,6 @@
     "Magistrale/Secondo anno/System security/09 - OS security.md",
     "Magistrale/Secondo anno/System security/07 - Denial of service.md",
     "Magistrale/Secondo anno/System security/08 - Vulnerabilities and defensive programming.md",
-    "Magistrale/Secondo anno/Cryptography/10 - Sieve of Eratosthenes.md",
     "Magistrale/Secondo anno/Deep learning for natural language processing/02 - Neural representations/Images",
     "Magistrale/Secondo anno/Deep learning for natural language processing/Images",
     "Magistrale/Secondo anno/Deep learning for natural language processing/02 - Neural representations",
