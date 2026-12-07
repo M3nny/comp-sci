@@ -145,3 +145,41 @@ This uses $|Z|\le |X|/2$. So $P(\text{fail})\le \tfrac12$.
 **Repeating $r$ times** gives failure probability $\le 1/2^r$ (as for any Las Vegas algorithm).
 
 In words: a hash that can be inverted would let us find collisions almost for free, so collision resistance cannot hold without preimage resistance.
+
+---
+### The birthday paradox
+We've seen that **collision resistance** is the strongest hash property, the question is how much brute force it takes to find a collision, and the answer is far less than expected.
+
+In a group of just **23 people**, the probability that two share a birthday is about $50\%$. 
+With **41 people** it is about $90\%$.
+
+**Analogy with hashing**
+- "Birthday" is a hash function from people to a fixed set of 365 digests
+- Two people with the same birthday is a _collision_
+- Assumption: values are spread _uniformly_, this fits good cryptographic hashes, which try to behave that way
+
+The probability that $k$ people have **no shared value** (with $n$ possible digests, $n=365$ for birthdays):
+$$P(\text{no collision}) = \prod_{i=0}^{k-1}\frac{n-i}{n} = \prod_{i=0}^{k-1}\left(1-\frac{i}{n}\right)$$
+The first person can have any value (probability 1), the second must avoid one value ($\tfrac{n-1}{n}$), and so on, therefore:
+$$P(\text{collision}) = 1-\prod_{i=0}^{k-1}\frac{n-i}{n}$$
+
+>This gives $\approx 0.507$ for $k=23$ and $\approx 0.903$ for $k=41$.
+
+**Deriving the cost of a brute-force attack**
+For small $x$, $1+x\approx e^{x}$ (from the Taylor series $e^x = 1+x+\tfrac{x^2}{2!}+\dots$).
+So $1-\tfrac in\approx e^{-i/n}$ and:
+$$\epsilon \approx 1-\prod_{i=0}^{k-1}e^{-i/n} = 1-e^{-\frac{k(k-1)}{2n}}$$
+where $\epsilon$ is the collision probability.
+
+Solving for $k$:
+$$\ln(1-\epsilon)\approx-\frac{k(k-1)}{2n}\ \Rightarrow\ k^2-k \approx 2n\ln\frac{1}{1-\epsilon}\ \Rightarrow\ k\approx\sqrt{2n\ln\frac{1}{1-\epsilon}}$$
+>The step from $k^2-k$ to $k^2$ drops the lower-order term $k$.
+
+For $\epsilon=\tfrac12$ this gives:
+$$k\approx\sqrt{2\ln 2}\,\sqrt n \approx 1.17\sqrt n .$$
+
+So, with $n$ possible digests, a collision is found with probability $0.5$ after about $\sqrt n$ attempts.
+
+**Consequence for hash length**
+A 128-bit hash has $n=2^{128}$, so a collision takes only about $\sqrt{2^{128}}=2^{64}$ trials.
+_To get the security of a 128-bit cipher_ (about $2^{128}$ work), _a hash needs double the length: 256 bits_.
