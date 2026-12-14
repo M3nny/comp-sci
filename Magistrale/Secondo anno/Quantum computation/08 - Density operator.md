@@ -42,7 +42,7 @@ For measurement operators $M_m$ (the mathematical description of a measurement w
 **State after outcome** $m$:
 $$\rho_m=\frac{M_m\rho M_m^\dagger}{\mathrm{tr}(M_m^\dagger M_m\rho)}$$
 
-**If we don't know the outcome** (the measurement happened, but the result was lost), you we know "it was outcome $m$ with probability $p(m)$, for some $m$".
+**If we don't know the outcome** (the measurement happened, but the result was lost), we know "it was outcome $m$ with probability $p(m)$, for some $m$".
 
 That is an ensemble of states $\rho_m$, and an ensemble is exactly what a density operator describes, so we combine them with the mixture rule from earlier, $\rho=\sum_i p_i\rho_i$:
 $$  
@@ -50,7 +50,7 @@ $$
 =\sum_m p(m)\,\frac{M_m\rho M_m^\dagger}{p(m)}  
 =\sum_m M_m\rho M_m^\dagger 
 $$
-
+>This is referred to as _"forgotten measurement"_.
 ### Pure vs mixed gates
 For a **pure state** we know the state exactly, so $\rho=\lvert\psi\rangle\langle\psi\rvert$, and for a **mixed state** we have genuine classical uncertainty, so $\rho$ is a proper mixture of different pure states.
 
