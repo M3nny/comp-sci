@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Magistrale/Secondo anno/Quantum computation/10 - Distance measure for density operators.md",
+                "file": "Magistrale/Secondo anno/Quantum computation/11 - Quantum error correction.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "10 - Distance measure for density operators"
+              "title": "11 - Quantum error correction"
             }
           }
         ]
@@ -164,13 +164,17 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "a1163d9af64d6878",
+  "active": "a5ca09092149d1a2",
   "lastOpenFiles": [
+    "Magistrale/Secondo anno/Quantum computation/10 - Distance measure for density operators.md",
+    "Magistrale/Secondo anno/Quantum computation/11 - Quantum error correction.md",
+    "Magistrale/Secondo anno/Quantum computation/Images/The packing of Hilbert spaces in quantum coding.png",
+    "Magistrale/Secondo anno/Quantum computation/Images/Encoding circuit for the three qubit bit flip code.png",
+    "Magistrale/Secondo anno/Quantum computation/Images/Binary symmetric channel.png",
     "Magistrale/Secondo anno/Quantum computation/Images/Less distinguishable objects with partial information.png",
     "Magistrale/Secondo anno/Quantum computation/Images/Trace-preserving quantum operations cause a contraction on the space of density operators.png",
     "Magistrale/Secondo anno/Quantum computation/Images/Probability of an error in the channel.png",
     "Magistrale/Secondo anno/Quantum computation/Images/Geometrical representation of fidelity.png",
-    "Magistrale/Secondo anno/Quantum computation/10 - Distance measure for density operators.md",
     "Magistrale/Secondo anno/Quantum computation/09 - Quantum noise.md",
     "Magistrale/Secondo anno/Quantum computation/Images/Approaches to quantum operations.png",
     "Magistrale/Secondo anno/Quantum computation/08 - Density operator.md",
@@ -196,12 +200,7 @@
     "Triennale/Primo anno/Secondo semestre/Architettura degli elaboratori mod. 2/ARM ISA/Load&Store.md",
     "Triennale/Primo anno/Secondo semestre/Architettura degli elaboratori mod. 2/ARM ISA/Istruzioni logico-aritmetiche.md",
     "Triennale/Primo anno/Secondo semestre/Architettura degli elaboratori mod. 2/ARM ISA/Branches.md",
-    "Triennale/Primo anno/Primo semestre/Architettura degli elaboratori mod. 1/3 - MIPS/Moltiplicazione e divisione intere.md",
     "Magistrale/Secondo anno/System security/Images/Traces intersection.png",
-    "Magistrale/Secondo anno/Deep learning for natural language processing/Images/FLAN style setup.png",
-    "Magistrale/Secondo anno/Deep learning for natural language processing/Images/MMLU Chinchilla.png",
-    "Magistrale/Secondo anno/Deep learning for natural language processing/Images/Hoffman IsoFLOP.png",
-    "Magistrale/Secondo anno/Deep learning for natural language processing/Images/Kaplan test loss.png",
     "Magistrale/Secondo anno/Deep learning for natural language processing/02 - Neural representations/Images",
     "Magistrale/Secondo anno/Deep learning for natural language processing/Images",
     "Magistrale/Secondo anno/Deep learning for natural language processing/02 - Neural representations",
