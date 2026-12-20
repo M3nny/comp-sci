@@ -229,3 +229,20 @@ rule Bob:
 
 **Final result**
 The corrected protocol guarantees _secrecy_ plus _injective agreement_.
+
+---
+## Lab: applied Tamarin & key-management APIs
+**Existential vs universal lemmas & distinctness**
+Existential lemmas (`exists-trace`) verify that at least one valid execution exists (such as `ExecuteOnce` or `ExecuteTwice`), using inequalities like `not(#i1 = #i2)` so distinct events are required rather than collapsing variables to the same step, universal lemmas (`All ... ==> ...`) check all traces and would fail on an empty trace if written without `exists-trace`.
+
+**Proof divergence & `[sources]` lemmas**
+Because full protocol verification is undecidable in general, Tamarin may fail to terminate automatically when searching backward for how inputs were produced, adding a `[sources]` lemma constrains the origin of decrypted or unwrapped terms so proof search terminates.
+
+**Key-management APIs & key separation**
+In PKCS#11-style models, keys reside in persistent state facts (such as `!Key(k)`) rather than being output directly.
+
+Separating wrapping keys into a distinct persistent fact (`!TrustedKey(k2)`) prevents wrap-and-decrypt key-type confusion, while `Wrap` (`senc(k1, k2)`) and `Unwrap` model exporting and importing keys under a trusted key (and may require updating `[sources]` lemmas so Tamarin links unwrapped keys to `CreateKey`).
+
+**Running Tamarin specifications**
+Specifications are written in `.spthy` files and checked from the shell with `tamarin-prover --prove <file>.spthy`.
+

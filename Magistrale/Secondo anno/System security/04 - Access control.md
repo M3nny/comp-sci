@@ -153,4 +153,22 @@ $$\text{can\_access}(s,o,e) = f(ATTR(s),ATTR(o),ATTR(e))$$
 >`BLP_can_access_read(s,o,e) = clearance(s) >= classification(o)`
 >`BLP_can_access_write(s,o,e) = clearance(s) <= classification(o)`
 
+---
+#### Lab: applied Unix/Linux access control
+**Kernel mediation, `root` (`uid = 0`), and Groups**
+In Unix/Linux, processes act with a `uid` and `gid` mediated by the kernel; `root` (`uid = 0`) bypasses standard permission checks, while a user's primary group (`gid`) sets the group on newly created files and supplementary groups (`groups`) add extra group memberships.
 
+**Ownership & permission changes (`chmod` / `chown`)**
+Octal permission modes set `rwx` bits across owner, group, and other (`chmod`).
+
+A non-root owner can switch a file's group only to a group they belong to, and cannot change the file's owner user (`uid`) to someone else.
+    
+**Fine-grained ACLs & effective mask (`getfacl` / `setfacl`)**
+Linux ACLs add per-user or per-group rules beyond standard owner/group/other triads (marked by `+` in `ls -l`, removable with `setfacl -b`).
+
+The `mask` entry sets an upper bound (effective rights) on named user and group ACL entries.
+
+**SUID/SGID, privilege drop, and capabilities**
+Setting _SUID_ (`4xxx`, `s` in owner execute) or _SGID_ runs a program with the file owner's or group's privileges (for example, `su` needing SUID root to switch users). 
+
+_Privilege drop_ releases elevated privileges as soon as privileged work finishes to limit vulnerability impact, while _Linux capabilities_ (`setcap` / `getcap`, such as `cap_setuid=ep`) grant targeted privileges instead of full `root` access (and MAC frameworks typically require a VM or native host rather than Docker).

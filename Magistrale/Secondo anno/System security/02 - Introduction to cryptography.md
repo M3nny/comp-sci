@@ -54,3 +54,20 @@ Thus:
 - $P1\oplus P2=C1\oplus C2$ 
 - $P2=P1\oplus C1\oplus C2$
 
+---
+#### Lab: applied AES & ECB Weaknesses
+**AES-128 parameters & key generation**
+`aes-128-ecb` uses 128-bit (16-byte) blocks and a 16-byte symmetric key.
+Fresh keys require a cryptographically random generator, not reused or predictable values.
+
+**OpenSSL encryption & decryption**
+`openssl enc -e -aes-128-ecb -K <hex_key>` encrypts input and `-d` decrypts it.
+Raw encrypted output is binary bytes rather than readable text or hex.
+
+**Structured file headers & visual leakage**
+When encrypting a file format like PPM, encrypting the header breaks format parsing.
+
+Extracting/restoring the raw header bytes (such as the first 56 bytes with `head -c 56` and `tail -c +57`) exposes how repeated 16-byte plaintext blocks (like uniform backgrounds) map to repeated ciphertext blocks, enabling a _codebook-style substitution attack_ (inspecting hex with `xxd`, replacing repeated blocks with `sed`, and rebuilding with `xxd -r`).
+
+**Lack of integrity (block splicing / cut-and-paste)**
+Because `aes-128-ecb` encrypts each 16-byte block independently with no authentication tag, an attacker who knows block boundaries and shares the same key can splice blocks from different ciphertexts (for example, combining block 1 of one ciphertext with block 2 of another via `head` and `tail`) and produce a valid-looking decrypted plaintext without triggering an integrity error.

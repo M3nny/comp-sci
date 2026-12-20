@@ -94,3 +94,37 @@ A phishing page can _relay the genuine challenge_, but the browser rejects a req
 
 >[!Example] Biometric/platform authenticators
 >_Face ID/Touch ID (Apple Secure Enclave)_ and _Android fingerprint/face unlock (TEE plus KeyMint)_ don't act as the key, they authorize use of a key stored in secure hardware.
+
+---
+#### Lab: applied password hashing & cracking
+**One-wayness vs collision resistance in passwords**
+Collision weaknesses in older hash functions (such as MD5 or SHA-1) affect collision resistance, not one-wayness by themselves, password security fails primarily because passwords have low entropy and are vulnerable to guessing (brute-force or dictionary attacks), not because attackers find collisions.
+
+**Input formatting (`echo -n`)**
+When generating test hashes on the CLI, `echo -n` omits the trailing newline character so the hash matches the raw string rather than `string\n`.
+
+**Brute-force masks vs dictionary attacks**
+Mask/brute-force cracking (`hashcat -a 3`) tests candidate patterns (such as `?l` lowercase, `?u` uppercase, `?d` digits, `?s` symbols) and grows rapidly with length and character-set size, even minor formatting differences outside a mask (e.g. an extra symbol) can evade a narrow mask.
+
+Dictionary attacks (`hashcat -a 0`, e.g. using `rockyou.txt`) test known/leaked common passwords and real-world breach lists that often appear in many users' habits.
+
+**Incremental cracking & `potfile`**
+Cracking tools can cache discovered hashes in a potfile (such as `hashcat.potfile`, viewed with `--show`) and skip already-cracked targets in subsequent runs using different masks or wordlists.
+
+**Iterated salted hashes (`/etc/shadow` & `sha512crypt`)**
+Real OS password stores like `/etc/shadow` (`$6$` / `sha512crypt`, mode `1800` in `hashcat`) combine _per-entry salts_ with _repeated hashing (iteration)_ so each guess is slower and cannot be shared across different salts, while GPU parallelism speeds up repeated candidate evaluations.
+
+---
+#### Lab: applied keystores, challenge-response, and passkey binding
+**Keystore formats & KDF iteration cost**
+Legacy JKS files (`keytool -list`) can separate store-integrity and private-key passwords and use a fixed, non-configurable work factor (prompting migration toward PKCS#12).
+
+Cracking extracted key-protection hashes (`hashcat` `-m 15500` for JKS, `-m 24420` for PKCS#8 PBKDF2-HMAC-SHA256) slows down as KDF iteration count increases (e.g., 200,000 vs. 2,000 iterations), reducing guesses per second, though weak passwords still fail against targeted wordlists once key material is extracted.
+
+**Challenge freshness, exact-byte integrity, and replay prevention**
+A valid signature binds to the exact signed bytes and challenge, altering the message, pairing a signature with a different/expired challenge, or replaying an already-consumed challenge must be rejected.
+
+**Discoverable credentials & `userHandle` account binding**
+In WebAuthn discoverable authentication, `allowCredentials` is omitted and the user/authenticator selects a credential.
+
+Because `userHandle` is outside the signed `authenticatorData || SHA-256(clientDataJSON)` payload, the relying party must explicitly verify that the authenticated credential belongs to the claimed account (`userHandle`), otherwise an attacker with a valid assertion for one account could be accepted as another account if signature, origin, RP ID, UV, and challenge checks alone are checked.

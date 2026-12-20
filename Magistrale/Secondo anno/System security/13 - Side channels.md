@@ -160,3 +160,15 @@ Is Spectre fixed?
 Only if we're willing to re-compile/re-design our system and make it slow.
 >[Relevant xkcd](https://xkcd.com/1938/).
 
+---
+#### Lab: applied cache timing, flush+reload, and flush+flush
+**Cycle counters, serialization, and noise**
+Timers like `__rdtscp` (or `mfence` around `rdtsc`) measure elapsed CPU cycles, deterministic simulators (such as `gem5`) isolate measurements from OS/background noise, while code caching on the first iteration or shared cache blocks with adjacent globals (`OFFSET`) can distort timings if not accounted for.
+
+**Cache flushing & thresholding (`_mm_clflush`)**
+Explicit flush instructions evict target cache lines so subsequent accesses miss to lower memory levels, In flush+reload**, the attacker flushes lines, runs the victim, reloads addresses, and uses a calibrated `THRESHOLD` to spot fast accesses (cache hits) that reveal the secret index.
+
+**Flush+flush (Timing `clflush` instead of reloading)**
+In **flush+flush**, the attacker measures how long `clflush` itself takes after running the victim: flushing a cached line takes longer than flushing an uncached line (which can abort/finish faster).
+
+Because it avoids reload memory reads in the measurement step, it evades detection schemes based on reload access patterns, though it still depends on calibration (`get_threshold`) and hardware/timer behavior.

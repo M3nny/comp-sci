@@ -50,3 +50,19 @@ Buggy implementations break security even when the design is sound, as an exampl
 - For programs, a similar attack uses `LD_LIBRARY_PATH` to load malicious libraries, modern systems ignore it for SUID programs, so the library path must be fixed at compile time
 
 Custom environment variables should always be treated as **untrusted input**.
+
+---
+#### Lab: applied C vulnerabilities & SEI CERT
+**Command injection & `system()` on SUID binaries**
+Passing untrusted input into `system()` invokes a shell, if the binary has SUID (or SGID) set, injected commands execute with the elevated privileges of the file's owner/group.
+
+**Path traversal & canonicalization (`FIO02-C`)**
+Sequences like `../` can escape an intended directory if pathnames are not normalized/canonicalized before validation (`FIO02-C`), allowing access or writes to unintended files.
+
+**Integer overflow & wrap-around**
+Fixed-width integer arithmetic that exceeds representable bounds can wrap or become negative, either under-allocating buffers in `malloc` (leading to heap buffer overflow) or causing arithmetic comparisons (`balance > price`) to behave unexpectedly even when simple string/prefix checks (`-`, whitespace) are present.
+
+**SEI CERT C & `ENV33-C` (`execve()` vs `system()`)**
+In the SEI CERT C standard, rules are normative requirements and recommendations are advisory guidance.
+
+Under ENV33-C, avoiding `system()` in favor of `execve()` prevents shell metacharacter interpretation (arguments stay in `argv`) and allows controlling the environment (`envp`), while recompiling a program does not preserve SUID bits automatically.
