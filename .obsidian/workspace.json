@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Magistrale/Secondo anno/Quantum computation/13 - Quantum annealing.md",
+                "file": "Magistrale/Secondo anno/Deep learning for natural language processing/15 - Policy optimization.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "13 - Quantum annealing"
+              "title": "15 - Policy optimization"
             }
           }
         ]
@@ -164,12 +164,14 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "a1163d9af64d6878",
+  "active": "88555a79e6a4d3d1",
   "lastOpenFiles": [
+    "Magistrale/Secondo anno/Deep learning for natural language processing/14 - Post training.md",
+    "Magistrale/Secondo anno/Deep learning for natural language processing/15 - Policy optimization.md",
+    "Magistrale/Secondo anno/Quantum computation/13 - Quantum annealing.md",
     "Magistrale/Secondo anno/Quantum computation/Images/Quantum annealing problem.png",
     "Magistrale/Secondo anno/Quantum computation/Images/Quantum tunneling.png",
     "Magistrale/Secondo anno/Quantum computation/Images/Simulated annealing.png",
-    "Magistrale/Secondo anno/Quantum computation/13 - Quantum annealing.md",
     "Magistrale/Secondo anno/Quantum computation/Images/D-Wave.png",
     "Magistrale/Secondo anno/Quantum computation/12 - Variational quantum algorithms.md",
     "Magistrale/Secondo anno/Quantum computation/Images/Hardware efficient ansatz.png",
@@ -188,7 +190,6 @@
     "Magistrale/Secondo anno/Quantum computation/Images/Binary symmetric channel.png",
     "Magistrale/Secondo anno/Quantum computation/Images/Less distinguishable objects with partial information.png",
     "Magistrale/Secondo anno/Quantum computation/Images/Trace-preserving quantum operations cause a contraction on the space of density operators.png",
-    "Magistrale/Secondo anno/Quantum computation/Images/Probability of an error in the channel.png",
     "Magistrale/Secondo anno/Quantum computation/09 - Quantum noise.md",
     "Magistrale/Secondo anno/Quantum computation/08 - Density operator.md",
     "Magistrale/Secondo anno/Cryptography/15 - Asymmetric-key authentication protocols.md",
@@ -201,7 +202,6 @@
     "Magistrale/Secondo anno/Cryptography/09 - RSA cipher.md",
     "Magistrale/Secondo anno/System security/13 - Side channels.md",
     "Triennale/Primo anno/Secondo semestre/Architettura degli elaboratori mod. 2/CPU con pipeline/Previsione del branch, interruzioni e ottimizzazione.md",
-    "Triennale/Primo anno/Secondo semestre/Architettura degli elaboratori mod. 2/Cache/Tipologie di memoria.md",
     "Magistrale/Secondo anno/Deep learning for natural language processing/02 - Neural representations/Images",
     "Magistrale/Secondo anno/Deep learning for natural language processing/Images",
     "Magistrale/Secondo anno/Deep learning for natural language processing/02 - Neural representations",
